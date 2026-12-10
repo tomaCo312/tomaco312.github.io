@@ -3,17 +3,91 @@
 <head>
     <meta name="google-adsense-account" content="ca-pub-8411708900942919">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ちんすこうスロット</title>
+    <link rel="stylesheet" href="style.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8411708900942919"
      crossorigin="anonymous"></script>
 </head>
 <body>
+    <div id="jackpotArea">
+        <div class="slot-container">
+        
+            <img
+                src="chinsuko-frame.webp"
+                class="frame"
+                alt="ちんすこうスロット">
+        
+            <div id="slot" class="letters">
+                <div class="cell">ち</div>
+                <div class="cell">ん</div>
+                <div class="cell">す</div>
+                <div class="cell">こ</div>
+                <div class="cell">う</div>
+            </div>
+        
+        </div>
+
+        <button id="spinButton">
+            回す！
+        </button>
+        <div id="message"></div>
+        <div id="stats">
+            <div>総回転数：<span id="totalSpins">0</span></div>
+            <div>ちんすこう達成：<span id="jackpotCount">0</span></div>
+            <div>初達成：<span id="firstJackpot">---</span></div>
+            <div>最新達成：<span id="lastJackpot">---</span></div>
+        </div>
+    </div>
+
+    <button id="shareButton">
+    🔗 結果を共有
+    </button>
+
+    <div id="history">
+    </div>
+
+    <script src="script.js"></script>
+
+<div id="toyProposal">
+
+    <h3>
+        🍪 こんなカプセルトイが欲しい！
+    </h3>
+
+    <p>
+        沖縄銘菓「ちんすこう」をモチーフにした
+        手のひらサイズのスロット玩具です。
+    </p>
+
+    <p>
+        カチカチ押して文字をそろえる。
+        ストラップやキーホルダーとして
+        持ち歩けたら楽しそう！
+    </p>
+
+    <p>
+        ※本製品は現在存在しません。
+    </p>
+
+    <p>
+        沖縄ちんすこう玩具研究所は、
+        ちんすこうスロットの実機化を希望しています。
+    </p>
+    <img
+        src="chinsuko-slot.webp"
+        alt="ちんすこうスロット"
+        class="toy-image">
+
+</div>
+
 <footer id="footer">
     🍪 あなたは <span id="visitorCount">0012345</span> 人目の
     ちんすこうスロッターです |
     Since 2019.07.04 |
     © 沖縄ちんすこう玩具研究所<br>
     <a href="about.html">このサイトについて</a> | <a href="privacy.html">プライバシーポリシー</a>
+</footer>
 </footer>
 </body>
 </html>
