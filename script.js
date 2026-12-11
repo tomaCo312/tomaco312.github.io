@@ -198,7 +198,7 @@ button.addEventListener("click", () => {
 
 });
 
-shareButton.addEventListener("click", async () => {
+shareButton.addEventListener("click", () => {
 
     if (!latestWord) {
         alert("先に回してください！");
@@ -223,26 +223,9 @@ ${location.href}
 
 #ちんすこうスロット`;
 
-    if (navigator.share) {
-
-        try {
-
-            await navigator.share({
-                title: "ちんすこうスロット",
-                text: shareText
-            });
-
-        } catch (e) {
-            // キャンセル
-        }
-
-    } else {
-
-        await navigator.clipboard.writeText(
-            shareText
-        );
-
-        alert("共有文をコピーしました！");
-    }
-
+    window.open(
+        "https://x.com/intent/tweet?text=" +
+        encodeURIComponent(shareText),
+        "_blank"
+    );
 });
