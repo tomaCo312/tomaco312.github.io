@@ -22,7 +22,7 @@ const unlockChars = [
 const ranks = [
     { threshold: 0,         name: "見学者" },
     { threshold: 100,       name: "体験参加者" },
-    { threshold: 300,       name: "アルバイト研究員" },
+    { threshold: 300,       name: "アルバイト" },
     { threshold: 1000,      name: "研究補助員" },
     { threshold: 3000,      name: "一般研究員" },
     { threshold: 10000,     name: "主任研究員" },
