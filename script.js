@@ -1,32 +1,62 @@
 const chars = ["ち", "ん", "す", "こ", "う"];
 const answer = "ちんすこう";
+const unlockChars = [
+    "～",
+    "あ","い","え","お",
+    "か","き","く","け",
+    "さ","し","せ","そ",
+    "た","て","と",
+    "な","に","ぬ","ね",
+    "は","ひ","ふ","へ","ほ",
+    "ま","み","む","め","も",
+    "や","ゆ","よ",
+    "ら","り","る","れ","ろ",
+    "わ","を",
+    "っ","ゃ","ゅ","ょ",
+    "が","ぎ","ぐ","げ","ご",
+    "ざ","じ","ず","ぜ","ぞ",
+    "だ","ぢ","づ","で","ど",
+    "ば","び","ぶ","べ","ぼ",
+    "ぱ","ぴ","ぷ","ぺ","ぽ"
+];
+const ranks = [
+    { threshold: 0,         name: "見学者" },
+    { threshold: 100,       name: "体験参加者" },
+    { threshold: 300,       name: "アルバイト研究員" },
+    { threshold: 1000,      name: "研究補助員" },
+    { threshold: 3000,      name: "一般研究員" },
+    { threshold: 10000,     name: "主任研究員" },
+    { threshold: 30000,     name: "上級研究員" },
+    { threshold: 100000,    name: "首席研究員" },
+    { threshold: 300000,    name: "研究監" },
+    { threshold: 1000000,   name: "研究部長" },
+    { threshold: 3000000,   name: "研究理事" },
+    { threshold: 10000000,  name: "ちんすこう博士" },
+    { threshold: 30000000,  name: "名誉博士" },
+    { threshold: 100000000, name: "伝説の研究員" }
+];
 
 const button = document.getElementById("spinButton");
 const history = document.getElementById("history");
 
+const rankNameEl = document.getElementById("rankName");
+const rankProgressEl = document.getElementById("rankProgress");
 const totalSpinsEl = document.getElementById("totalSpins");
 const jackpotCountEl = document.getElementById("jackpotCount");
 const firstJackpotEl = document.getElementById("firstJackpot");
 const lastJackpotEl = document.getElementById("lastJackpot");
 const message = document.getElementById("message");
 const shareButton = document.getElementById("shareButton");
+const researchChar = document.getElementById("researchChar");
 
-let totalSpins =
-    Number(localStorage.getItem("totalSpins")) || 0;
-
-let jackpotCount =
-    Number(localStorage.getItem("jackpotCount")) || 0;
-
-let firstJackpot =
-    localStorage.getItem("firstJackpot") || "";
-
-let lastJackpot =
-    localStorage.getItem("lastJackpot") || "";
-
-let historyData =
-    JSON.parse(localStorage.getItem("historyData")) || [];
+let totalSpins = Number(localStorage.getItem("totalSpins")) || 0;
+let jackpotCount = Number(localStorage.getItem("jackpotCount")) || 0;
+let firstJackpot = localStorage.getItem("firstJackpot") || "";
+let lastJackpot = localStorage.getItem("lastJackpot") || "";
+let historyData = JSON.parse(localStorage.getItem("historyData")) || [];
 
 let latestWord = "";
+let researchWord = "";
 
 function updateStats() {
 
@@ -38,6 +68,36 @@ function updateStats() {
 
     lastJackpotEl.textContent =
         lastJackpot || "---";
+
+    let currentRank = ranks[0];
+    let nextRank = ranks[1];
+
+    for (let i = 0; i < ranks.length; i++) {
+
+        if (totalSpins >= ranks[i].threshold) {
+            currentRank = ranks[i];
+            nextRank =
+                ranks[i + 1] || null;
+        }
+    }
+
+    let progress = 100;
+
+    if (nextRank) {
+
+        progress = Math.floor(
+            (
+                (totalSpins -
+                    currentRank.threshold)
+                /
+                (nextRank.threshold -
+                    currentRank.threshold)
+            ) * 100
+        );
+    }
+
+    rankNameEl.textContent = currentRank.name;
+    rankProgressEl.textContent = progress;
 }
 
 function renderHistory() {
@@ -81,20 +141,66 @@ function renderHistory() {
 
 }
 
+function updateResearchOptions() {
+
+    const current =
+        researchChar.value;
+
+    researchChar.innerHTML = "";
+
+    researchChar.add(
+        new Option("なし", "")
+    );
+
+    // 初期文字
+    chars.forEach(c => {
+        researchChar.add(
+            new Option(c, c)
+        );
+    });
+
+    const unlockCount =
+        Math.floor(totalSpins / 1000);
+
+    for(let i = 0;
+        i < unlockCount &&
+        i < unlockChars.length;
+        i++) {
+
+        researchChar.add(
+            new Option(
+                unlockChars[i],
+                unlockChars[i]
+            )
+        );
+    }
+
+    researchChar.value = current;
+}
+
 updateStats();
 renderHistory();
+updateResearchOptions();
 
 button.addEventListener("click", () => {
 
-    const cells =
-        document.querySelectorAll(".cell");
+    const cells = document.querySelectorAll(".cell");
 
     let result = [];
+    let currentChars = [...chars];
+
+    researchWord = "なし";
+    if (researchChar.value) {
+        researchWord = researchChar.value; 
+        currentChars.push(researchChar.value);
+    }
 
     cells.forEach((cell, index) => {
 
         const random =
-            chars[Math.floor(Math.random() * chars.length)];
+            currentChars[
+                Math.floor(Math.random() * currentChars.length)
+            ];
 
         cell.textContent = random;
 
@@ -195,6 +301,7 @@ button.addEventListener("click", () => {
 
     updateStats();
     renderHistory();
+    updateResearchOptions();
 
 });
 
@@ -218,10 +325,11 @@ shareButton.addEventListener("click", () => {
 
 ${slotText}
 
-ちんすこうスロット
-${location.href}
+研究員ランク：${rankNameEl.textContent}(${rankProgressEl.textContent}%)
+研究補助文字：${researchWord}
 
-#ちんすこうスロット`;
+#ちんすこうスロット
+${location.href}`;
 
     window.open(
         "https://x.com/intent/tweet?text=" +
