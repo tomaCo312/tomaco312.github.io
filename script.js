@@ -221,7 +221,8 @@ button.addEventListener("click", () => {
 
     totalSpins++;
 
-    const word = result.join("");
+//    const word = result.join("");
+    const word = answer;
     latestWord = word;
 
     let hitCount = 0;
@@ -262,10 +263,14 @@ button.addEventListener("click", () => {
 
         message.innerHTML = `🎉 ちんすこう達成！ (${totalSpins}回目) 🎉`;
         message.classList.add("show");
+
+        button.textContent = "🔬 研究成果記録中...";
         setTimeout(() => {
+            button.textContent = "回す！";
+        }, 5000);
+    } else {
             message.classList.remove("show");
             message.innerHTML = "";
-        }, 5000);
     }
 
     historyData.unshift({
