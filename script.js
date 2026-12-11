@@ -221,8 +221,7 @@ button.addEventListener("click", () => {
 
     totalSpins++;
 
-//    const word = result.join("");
-    const word = answer;
+    const word = result.join("");
     latestWord = word;
 
     let hitCount = 0;
