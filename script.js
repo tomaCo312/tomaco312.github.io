@@ -33,7 +33,12 @@ const ranks = [
     { threshold: 3000000,   name: "研究理事" },
     { threshold: 10000000,  name: "博士" },
     { threshold: 30000000,  name: "名誉博士" },
-    { threshold: 100000000, name: "伝説" }
+    { threshold: 100000000, name: "伝説" },
+    { threshold: 300000000, name: "ち" },
+    { threshold: 1000000000, name: "ちん" },
+    { threshold: 3000000000, name: "ちんす" },
+    { threshold: 10000000000, name: "ちんすこ" },
+    { threshold: 30000000000, name: "ちんすこう" }
 ];
 
 const button = document.getElementById("spinButton");
