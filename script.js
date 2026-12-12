@@ -346,3 +346,26 @@ ${location.href}`;
         "_blank"
     );
 });
+
+const bgm = document.getElementById("bgm");
+const bgmToggle = document.getElementById("bgmToggle");
+
+let bgmEnabled = false;
+
+bgmToggle.addEventListener("click", async () => {
+
+    if (!bgmEnabled) {
+
+        await bgm.play();
+
+        bgmEnabled = true;
+        bgmToggle.textContent = "🔊";
+
+    } else {
+
+        bgm.pause();
+
+        bgmEnabled = false;
+        bgmToggle.textContent = "🔇";
+    }
+});
