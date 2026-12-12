@@ -11,10 +11,34 @@ body{
 }
 
 #jackpotArea{
+    position:relative;
     width:95%;
     max-width:886px;
     margin:auto;
     padding-bottom: 20px;
+}
+
+#bgmToggle{
+    position:absolute;
+    top:1px;
+    right:0px;
+
+    z-index:0;
+
+    border:none;
+    border-radius:50%;
+
+    width:20px;
+    height:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    padding:0;
+    line-height:1;
+
+    cursor:pointer;
 }
 
 .slot-container{
@@ -74,7 +98,7 @@ body{
     color:red;
 }
 
-button{
+#spinButton{
     font-size:24px;
     padding:10px 30px;
 }
@@ -83,7 +107,7 @@ button{
     margin:20px auto;
     text-align:left;
     width:90%;
-    max-width:250px;
+    max-width:400px;
     padding:10px;
     border:1px solid #ccc;
     border-radius:8px;
