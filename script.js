@@ -380,3 +380,35 @@ rakutenAdClose.addEventListener("click", () => {
     document.getElementById("rakutenFixedAd").style.display = "none";
 
 });
+
+const rakutenProducts = [
+    {
+        url: "https://hb.afl.rakuten.co.jp/ichiba/5bb2e160.d3dfc8bf.5bb2e161.43e5df84/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fokinawachurakikaku%2Fock03544%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/5bb2e160.d3dfc8bf.5bb2e161.43e5df84/?me_id=1227174&item_id=10003054&pc=https%3A%2F%2Fimage.rakuten.co.jp%2Fokinawachurakikaku%2Fcabinet%2Fsweets%2Fock03544_02.jpg%3F_ex%3D64x64&s=64x64&t=pict"
+    },
+    {
+        url: "https://hb.afl.rakuten.co.jp/ichiba/5bb36738.b5721c58.5bb36739.caf0cec4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fokinawa-chulaharberlu%2Fko-yst6-%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/5bb36738.b5721c58.5bb36739.caf0cec4/?me_id=1321478&item_id=10002309&pc=https%3A%2F%2Fimage.rakuten.co.jp%2Fokinawa-chulaharberlu%2Fcabinet%2F04865955%2F04867194%2Fyu-tins-6n.jpg%3F_ex%3D64x64&s=64x64&t=pict"
+    },
+    {
+        url: "https://hb.afl.rakuten.co.jp/ichiba/5bb38cb0.57b31f6e.5bb38cb1.f47d2afc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshopk-net%2Fsnc00010175%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/5bb38cb0.57b31f6e.5bb38cb1.f47d2afc/?me_id=1431896&item_id=10000327&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fshopk-net%2Fcabinet%2Fsnc00010175%2Fsnc00010175%2Fsnc00010175_00.jpg%3F_ex%3D64x64&s=64x64&t=pict"
+    },
+    {
+        url: "https://hb.afl.rakuten.co.jp/ichiba/5bb39098.9b198de5.5bb39099.c7d15e2d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-sansei-shop%2Fchin_c-030%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/5bb39098.9b198de5.5bb39099.c7d15e2d/?me_id=1241541&item_id=10000025&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fauc-sansei-shop%2Fcabinet%2Ftin_01%2F5rinyual.jpg%3F_ex%3D64x64&s=64x64&t=pict"
+    },
+    {
+        url: "https://hb.afl.rakuten.co.jp/ichiba/5bb36738.b5721c58.5bb36739.caf0cec4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fokinawa-chulaharberlu%2Fsd-tpd-ot%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
+        image: "https://hbb.afl.rakuten.co.jp/hgb/5bb36738.b5721c58.5bb36739.caf0cec4/?me_id=1321478&item_id=10002379&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fokinawa-chulaharberlu%2Fcabinet%2F04865955%2F04867194%2F13634433_1007.jpg%3F_ex%3D64x64&s=64x64&t=pict"
+    }
+];
+
+const selectedProduct =
+    rakutenProducts[
+        Math.floor(Math.random() * rakutenProducts.length)
+    ];
+
+document.getElementById("rakutenAdLink").href = selectedProduct.url;
+
+document.getElementById("rakutenAdImage").src = selectedProduct.image;
