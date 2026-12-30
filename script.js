@@ -370,17 +370,7 @@ bgmToggle.addEventListener("click", async () => {
     }
 });
 
-/* ===== 固定広告を閉じる ===== */
-
-const rakutenAdClose =
-    document.getElementById("rakutenAdClose");
-
-rakutenAdClose.addEventListener("click", () => {
-
-    document.getElementById("rakutenFixedAd").style.display = "none";
-
-});
-
+/* ===== 固定広告 切り替え ===== */
 const rakutenProducts = [
     {
         url: "https://hb.afl.rakuten.co.jp/ichiba/5bb2e160.d3dfc8bf.5bb2e161.43e5df84/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fokinawachurakikaku%2Fock03544%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjY0eDY0IiwibmFtIjoxLCJuYW1wIjoicmlnaHQiLCJjb20iOjEsImNvbXAiOiJkb3duIiwicHJpY2UiOjAsImJvciI6MSwiY29sIjoxLCJiYnRuIjoxLCJwcm9kIjowLCJhbXAiOmZhbHNlfQ%3D%3D",
