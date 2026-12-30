@@ -369,3 +369,14 @@ bgmToggle.addEventListener("click", async () => {
         bgmToggle.textContent = "🔇";
     }
 });
+
+/* ===== 固定広告を閉じる ===== */
+
+const rakutenAdClose =
+    document.getElementById("rakutenAdClose");
+
+rakutenAdClose.addEventListener("click", () => {
+
+    document.getElementById("rakutenFixedAd").style.display = "none";
+
+});
