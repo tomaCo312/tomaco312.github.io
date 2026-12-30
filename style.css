@@ -192,3 +192,64 @@ body{
     color:#999;
     opacity:0.8;
 }
+
+/* ===== 楽天アフィリエイト ===== */
+
+#rakutenArea{
+    box-sizing:border-box;
+    width:95%;
+    max-width:600px;
+    margin:30px auto;
+    padding:15px 10px;
+
+    text-align:center;
+
+    background:#fffaf0;
+    border:1px solid #eee0c0;
+    border-radius:10px;
+}
+
+#rakutenArea h3{
+    margin:5px 0 10px;
+    font-size:20px;
+}
+
+#rakutenArea p{
+    margin:8px 0;
+}
+
+#rakutenArea .ad-label{
+    font-size:11px;
+    color:#888;
+}
+
+/* 楽天広告を中央寄せ */
+.rakuten-ad{
+    width:100%;
+    max-width:100%;
+    overflow-x:auto;
+}
+
+.rakuten-ad > table{
+    margin:0 auto;
+}
+
+/* スマホ向け */
+@media (max-width:600px){
+
+    #rakutenArea{
+        padding:12px 5px;
+    }
+
+    #rakutenArea h3{
+        font-size:17px;
+    }
+
+    #rakutenArea p{
+        font-size:13px;
+    }
+
+    #rakutenArea .ad-label{
+        font-size:11px;
+    }
+}
